@@ -21,7 +21,7 @@ class Head(html.parser.HTMLParser):
     if self.in_title:
       self.title += data
 problems, titles, pages = [], {}, []
-for path in sorted(golb.glob("site/*.html")):
+for path in sorted(glob.glob("site/*.html")):
   head = Head()
   head.feed(open(path).read())
   if not head.title.strip():
