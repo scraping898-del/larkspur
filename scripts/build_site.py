@@ -33,6 +33,7 @@ for path in sorted(glob.glob("site/*.html")):
     problems.append(f"{path}: no meta description")
   elif len(head.description) >160:
     problems.append(f"{path}: description is {len(head.description)} characters, over 160")
+  pages.append(os.path.basename(path))
 for p in problems:
   print(p)
 if problems:
