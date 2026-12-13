@@ -5,8 +5,8 @@ import sys
 owner, repo = os.environ.get("GITHUB_REPOSITORY", "owner/site").split("/")
 base = f"https://{owner}.github.io/{repo}"
 class Head(html.parser.HTMLParser):
-  def __int__(self):
-    super().__init__():
+  def __init__(self):
+    super().__init__()
     self.title, self.description, self.in_title = "", None, False
   def handle_starttag(self, tag, attrs):
     a = dict(attrs)
@@ -21,7 +21,7 @@ class Head(html.parser.HTMLParser):
     if self.in_title:
       self.title += data
 problems, titles, pages = [], {}, []
-for path in sorted(golb. glob("site/*.html")):
+for path in sorted(golb.glob("site/*.html")):
   head = Head()
   head.feed(open(path).read())
   if not head.title.strip():
